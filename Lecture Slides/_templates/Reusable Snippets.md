@@ -50,24 +50,29 @@ Please break this long paragraph into bullet points that are easier to skim whil
 ### Notes
 
 ::: {.notes}
-**Instructions**
+- Give groups two minutes to choose a data source.
 
-- Take 2 minutes to answer these questions with your group.
+**Question**
 
-**Discussion**
+- Which source would you use to study residents’ experiences?
 
-- Option 1 allows us to answer questions about residents’ experiences; 
-- Option 2 allows us to answer questions about serious illness and healthcare use; 
-- Option 3 allows us to answer questions about environmental conditions and geographic targeting. 
-- The value of each data sources changes as the question changes.
+**Answer**
 
-**Follow-up**
+- Option 1 captures residents’ accounts of their experiences.
+- Option 2 captures serious illness and healthcare use.
+- Option 3 describes environmental conditions and can help identify neighborhoods to study.
 
-- Ask: “What would your chosen source leave unanswered?”
-- Neither primary nor secondary data guarantees **quality**. 
-- Neighborhood data can be relevant to health without containing diagnoses.
+**Question**
 
-**Takeaway**: 
+- What would your chosen source leave unanswered?
+
+**Answer**
+
+- For example, neighborhood measurements alone cannot tell us which residents received a diagnosis.
+
+**Takeaway**
+
+- Check the quality of both primary and secondary data.
 - Choose the source after clarifying the question.
 :::
 

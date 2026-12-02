@@ -126,6 +126,8 @@ print(f"Draft: {conversion['qmd']}\nSlides: {conversion['slides']}")
 
 # Review and Refine the Draft
 
+Apply the [course conventions for teaching slides and speaker notes](../README.md#teaching-slides-and-speaker-notes) to new and converted drafts. Give each slide a learning-focused title, keep the visual or task on screen, and put the spoken walkthrough and labeled questions and answers in the notes. A [worked notes example](_templates/Reusable%20Snippets.md#in-class-exercises) is available to copy.
+
 1. Compare the draft with the PowerPoint and address any `REVIEW` comments for unsupported content or uncertain formatting. Edit the `.qmd` directly, one slide or section at a time.
 2. Adjust layout and image alt text as needed. Reuse `_theme/tcu.scss`; keep deck-specific styles in `custom.scss`.
 3. Preview the deck and inspect the rendered slides for missing content, clipping, and image or table problems. Use the course [README](../README.md) for preview, rendering, and publication commands.

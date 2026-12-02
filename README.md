@@ -20,9 +20,17 @@ format:
 
 The relative path depends on the deck's nesting depth, so verify that it resolves to `Lecture Slides/_theme/tcu.scss`. Do not copy `theme.scss` or a TCU logo into every presentation folder. Put course-wide changes in the shared theme or shared `assets/`; keep genuinely deck-specific rules in the deck's `custom.scss`.
 
-### Question headings and tables
+### Teaching slides and speaker notes
 
-Use `## Question: Topic` for multiple-choice and select-all-that-apply slides. Markdown tables fill the available slide content width by default through the shared theme. Tables in intentional column layouts fill their column. New tables need no `full-width-table` wrapper; existing wrappers remain compatible.
+Title each slide for the skill or idea students should take away. Project the table, figure, calculation, or brief instructions students need to follow along. For an oral poll, keep the response choices visible and ask the question aloud.
+
+Use plain text for workbook names and worksheet navigation cues in the speaker notes. Put the student download link alongside the deck on the course page.
+
+Put the example setup and walkthrough in the speaker notes, with one idea per bullet. For each spoken prompt, put `**Question**` and `**Answer**` on separate, unbulleted lines, each followed by a blank line and its own bulleted text. Keep source references out of speaker notes. The [reusable exercise notes](Lecture%20Slides/_templates/Reusable%20Snippets.md#in-class-exercises) show the format.
+
+### Tables
+
+Markdown tables fill the available slide content width by default through the shared theme. Tables in intentional column layouts fill their column. New tables need no `full-width-table` wrapper; existing wrappers remain compatible.
 
 Pad Markdown table cells with spaces so the column-separating pipes line up vertically in the `.qmd` source. Size each column to its longest cell and extend separator dashes to match, preserving alignment colons, inline code, and inline R expressions. For new Reveal.js decks, set `tbl-colwidths: false` under `format: revealjs:` so source padding does not determine rendered column widths.
 
