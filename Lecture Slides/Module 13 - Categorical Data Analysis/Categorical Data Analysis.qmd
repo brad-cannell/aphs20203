@@ -22,19 +22,62 @@ resources:
 
 ## Refresher: Reading a 2×2 table
 
+<!-- Let's delete the Cohort refresher tab in the Excel file. Or at least delete it in its current form. I think calculating incidence proportions could just be confusing and/or distracting. -->
+
 <br>
 
 | Household smoke exposure | Respiratory infection | No respiratory infection | Total children |
 |:-------------------------|----------------------:|-------------------------:|---------------:|
 | Exposed                  |                   100 |                      400 |            500 |
 | Unexposed                |                    30 |                      470 |            500 |
+| Total children           |                   130 |                      870 |          1,000 |
 
 ::: {.notes}
 - In our cohort studies lecture, we used an example of 1,000 children who started out free of respiratory infection. We followed them to see who developed one.
-- Read across the exposed row. Of the 500 children exposed to tobacco smoke at home, 100 developed an infection and 400 stayed infection-free.
+
+**Question**
+
+- What type of variables are we working with here?
+
+**Answer**
+
+- Categorical variables. We could also say they are nominal or dichotomous.
+
+**Question**
+
+- We also learned that we can use the table shown on the screen to help us analyze categorical data. What do we call tables like this one?
+
+**Answer**
+
+- Contingency tables. And when we are analyzing two variables with 2 levles or categories each, it is commonly called a 2x2 table.
+
+**Question**
+
+- We wanted to know if household smoke exposure was associated with respiratory infection.
+- What is an association?
+
+**Answer**
+
+- The distribution of an outcome differs across levels of an exposure.   
+- Knowing something about **X** helps us predict something about **Y**.
+
+**Question**
+
+- Is household smoke exposure associated with respiratory infection among the children in our sample?   
+- How do you know?
+
+**Answer**
+
+- Yes.   
+- The distribution of an respiratory infection differs across levels of household smoke exposure.   
+
+**Teaching notes**
+
+- Make sure students understand that we can only make an accurate judgement based on the counts because there sample is evenly divided between exposure groups.  
 
 **Instructions**
 
+- Let's look at this another way.    
 - Have students open **Cohort refresher** in the practice workbook.
 - Give them a moment to enter their formulas in the two yellow cells before discussing the results.
 
@@ -60,7 +103,16 @@ resources:
 
 **Answer**
 
-- That’s a difference of 14 percentage points. For every 100 children, 14 more developed an infection in the exposed group.
+- That’s a difference of 14 percentage points.    
+- Similiary, the risk in the exposed is ~3.33 times the risk in the unexposed.   
+
+**Question**
+
+- Does knowing household smoke exposure helps us predict respiratory infections?   
+
+**Answer**
+
+- Yes, the risk in the exposed is ~3.33 times the risk in the unexposed.   
 :::
 
 
@@ -78,16 +130,14 @@ resources:
 ::: {.notes}
 **Question**
 
-- If exposure and infection are independent, how would you expect the 130 infections to split between the two groups?
+- So, there are 130 infections among these 1,000 children.   
+- We already said that there's an association, the distribution of an respiratory infection differs across levels of household smoke exposure.   
+- Therefore, how would you expect respiratory infection to be distributed across levels of household smoke exposure if there were no relationship between household smoke exposure and respiratory infection?   
+- Said another way, how would you expect the 130 infections to split between the two groups?
 
 **Answer**
 
-- 65 in each. Each group contains half of the 1,000 children.
-- Under independence, both groups have the same infection risk.
-
-**Teaching notes**
-
-- Let someone explain the split before advancing to the completed table.
+- Flip to the next slide.
 :::
 
 
@@ -103,12 +153,61 @@ resources:
 | Unexposed                |              500 |                  30 |                                     65 |
 
 ::: {.notes}
+**Answer**
+
+- 65 in each. Each group contains half of the 1,000 children.
+- Under independence, both groups have the same infection risk.
+
+**Teaching notes**
+
+- Let someone explain the split before advancing to the completed table.
+
+**Question**
+
+- Many of us came up with these numbers by dividing 130 by two. 
+- Could we still use the same procedure if there were a different number of children in each exposure group?    
+
+**Answer**
+
+- No.   
+- The idea is that the distribution is spread equally among the people in each group. Not that it is simply spread equally across the cells in the table.   
+
+**Question**
+
+- What's another way we could estimate the distribution if we had unequal group sizes?
+
+**Answer**
+
+- <!-- Placeholder -->
+
+<!-- Create a new slide for this. -->
 - The overall infection risk was 130 out of 1,000, or 13%.
 - Under independence, we apply that same risk to both groups. Each group has 500 children, so we expect 500 × 0.13 = 65 infections in each.
 - Read across the rows. We observed 100 infections among exposed children and 30 among unexposed children.
 - Next we’ll try the same prediction with groups of different sizes.
 - Finish this opening prediction by minute 5.
 :::
+
+
+## Predicting infections under independence - unequal groups
+
+<!-- If the risk is the same within groups, we expect it to be the same as the marginal risk. -->
+
+
+
+<!-- - Therefore, what would the table to look like if there were no relationship between household smoke exposure and respiratory infection? -->
+
+**Question**
+
+- So, they are associated in this sample. But that isn't really the question we want to answer, is it?   
+- What is the question 
+
+
+<!-- Before moving on, let's talk about why we would want to perform a hypothesis test. We observe a difference in our sample, but we want to know if there is a difference in the population our sample was drawn from. -->
+
+
+
+
 
 
 ## Example: Flu-shot clinic and text reminders {#defining-attendance-during-clinic-week}
