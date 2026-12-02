@@ -99,3 +99,11 @@ Interactive slide decks for APHS 20203.
 
 - [View interactive slides](Module 12 - Testing Mean Differences/Comparing Means.qmd)
 - [Download PDF](Module 12 - Testing Mean Differences/Comparing Means.pdf)
+
+## Module 13: Categorical Data Analysis
+
+### Categorical Data Analysis
+
+- [View interactive slides](Module 13 - Categorical Data Analysis/Categorical Data Analysis.qmd)
+- [Download PDF](Module 13 - Categorical Data Analysis/Categorical Data Analysis.pdf)
+- [Download the practice workbook](Module%2013%20-%20Categorical%20Data%20Analysis/Categorical%20Data%20Analysis%20Practice.xlsx)

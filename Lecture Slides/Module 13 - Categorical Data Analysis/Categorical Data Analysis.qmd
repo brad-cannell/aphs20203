@@ -1,0 +1,730 @@
+---
+title: "Categorical Data Analysis"
+subtitle: "APHS 20203 · Epidemiology and Biostatistics"
+format:
+  revealjs:
+    theme: [default, ../_theme/tcu.scss, custom.scss]
+    html-math-method: mathml
+    slide-level: 2
+    slide-number: c/t
+    tbl-colwidths: false
+    incremental: false
+    embed-resources: true
+    width: 1244
+    height: 700
+    logo: ../assets/tcu-logo-purple.svg
+shortcodes:
+  - ../_extensions/gadenbuie/countdown/countdown.lua
+resources:
+  - "Categorical Data Analysis Practice.xlsx"
+---
+
+
+## Refresher: Reading a 2×2 table
+
+<br>
+
+| Household smoke exposure | Respiratory infection | No respiratory infection | Total children |
+|:-------------------------|----------------------:|-------------------------:|---------------:|
+| Exposed                  |                   100 |                      400 |            500 |
+| Unexposed                |                    30 |                      470 |            500 |
+
+::: {.notes}
+- In our cohort studies lecture, we used an example of 1,000 children who started out free of respiratory infection. We followed them to see who developed one.
+- Read across the exposed row. Of the 500 children exposed to tobacco smoke at home, 100 developed an infection and 400 stayed infection-free.
+
+**Instructions**
+
+- Have students open **Cohort refresher** in the practice workbook.
+- Give them a moment to enter their formulas in the two yellow cells before discussing the results.
+
+**Question**
+
+- Let’s calculate the risk of infection during follow-up, which we also call the incidence proportion. Which children belong in the denominator for the exposed group?
+
+**Answer**
+
+- All 500 exposed children were infection-free at the start of follow-up. Of those, 100 developed an infection, so the risk was 100/500, or 20%.
+
+**Question**
+
+- Now look at the unexposed row. What percentage of those children developed a respiratory infection?
+
+**Answer**
+
+- 30 out of 500, or 6%.
+
+**Question**
+
+- How much higher was the risk in the exposed group, in percentage points?
+
+**Answer**
+
+- That’s a difference of 14 percentage points. For every 100 children, 14 more developed an infection in the exposed group.
+:::
+
+
+## Predicting infections under independence
+
+**130 infections** among 1,000 children
+
+<br>
+
+| Household smoke exposure | Children at risk | Observed infections | Expected infections under independence |
+|:-------------------------|-----------------:|--------------------:|---------------------------------------:|
+| Exposed                  |              500 |                 100 |                                        |
+| Unexposed                |              500 |                  30 |                                        |
+
+::: {.notes}
+**Question**
+
+- If exposure and infection are independent, how would you expect the 130 infections to split between the two groups?
+
+**Answer**
+
+- 65 in each. Each group contains half of the 1,000 children.
+- Under independence, both groups have the same infection risk.
+
+**Teaching notes**
+
+- Let someone explain the split before advancing to the completed table.
+:::
+
+
+## Predicting infections under independence
+
+**130 infections** among 1,000 children
+
+<br>
+
+| Household smoke exposure | Children at risk | Observed infections | Expected infections under independence |
+|:-------------------------|-----------------:|--------------------:|---------------------------------------:|
+| Exposed                  |              500 |                 100 |                                     65 |
+| Unexposed                |              500 |                  30 |                                     65 |
+
+::: {.notes}
+- The overall infection risk was 130 out of 1,000, or 13%.
+- Under independence, we apply that same risk to both groups. Each group has 500 children, so we expect 500 × 0.13 = 65 infections in each.
+- Read across the rows. We observed 100 infections among exposed children and 30 among unexposed children.
+- Next we’ll try the same prediction with groups of different sizes.
+- Finish this opening prediction by minute 5.
+:::
+
+
+## Example: Flu-shot clinic and text reminders {#defining-attendance-during-clinic-week}
+
+```{=html}
+<div class="clinic-story">
+  <div class="clinic-cohort">
+    <strong class="clinic-count">120</strong>
+    <span>students booked a campus flu-shot appointment</span>
+    <div class="clinic-dots" aria-hidden="true"></div>
+  </div>
+  <div class="clinic-example">
+    <strong class="clinic-caption">One student’s week</strong>
+    <div class="clinic-sequence">
+      <div class="clinic-phone">
+        <strong>Text reminder</strong>
+        <span class="clinic-selected"><span role="img" aria-label="Selected">✓</span> Yes, text me</span>
+        <span>No thanks</span>
+      </div>
+      <span class="clinic-arrow" aria-hidden="true">→</span>
+      <div class="clinic-calendar">
+        <div><strong>Monday</strong><span>Missed appointment</span></div>
+        <div><strong>Friday</strong><span>Got flu shot</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+::: {.notes}
+- Each of the 120 students at this fictional clinic booked an appointment and could opt into a text reminder.
+- The director wants to know whether the students who opted in were more likely to come in that week.
+- Point to the highlighted dot. Imagine this student chose “Yes, text me” when booking.
+- Follow the same student across the slide. They missed their Monday appointment and came in on Friday.
+
+**Question**
+
+- Which row and which column of our table would this student belong in?
+
+**Answer**
+
+- Opted in × Attended. A visit at any point during clinic week counts.
+
+**Question**
+
+- Suppose this student had tapped “No thanks” and still came on Friday. What changes in our table?
+
+**Answer**
+
+- The student moves to the Declined row and stays in the Attended column.
+
+**Teaching notes**
+
+- On **Clinic data**, point to one student’s ID, reminder choice, and appointment outcome.
+- Return to the first table on **Worked example** and keep the expected counts out of view until after the prediction poll.
+- Students without Excel can work with a partner using the projected tables.
+:::
+
+
+## Choosing the denominator for attendance
+
+| Reminder choice | Attended | Never attended | Students |
+|:----------------|---------:|---------------:|---------:|
+| Opted in        |       68 |             12 |       80 |
+| Declined        |       32 |              8 |       40 |
+| Total           |      100 |             20 |      120 |
+
+**A.** 68 / 120    **B.** 68 / 100    **C.** 68 / 80
+
+::: {.notes}
+- After asking the question, take a vote by a show of one, two, or three fingers.
+
+**Question**
+
+- What percentage of students who opted in attended? Which calculation gives us that percentage?
+
+**Answer**
+
+- C. Of the 80 students who opted in, 68 attended. That’s 85%.
+
+**Question**
+
+- If we divide 68 by 100 instead, whose percentage are we calculating?
+
+**Answer**
+
+- Among the 100 students who attended, 68% had opted in.
+
+**Question**
+
+- What percentage of the students who declined attended?
+
+**Answer**
+
+- 32 of 40, or 80%.
+:::
+
+
+## Comparing attendance within reminder groups
+
+| Reminder choice | Attended | Attendance percentage |
+|:----------------|---------:|----------------------:|
+| Opted in        | 68 of 80 |                   85% |
+| Declined        | 32 of 40 |                   80% |
+
+**Observed difference: 5 percentage points**
+
+::: {.notes}
+**Question**
+
+- How would you explain the five-percentage-point difference to the clinic director?
+
+**Answer**
+
+- For every 100 students, about five more attended in the opt-in group than in the group that declined.
+
+**Teaching notes**
+
+- Both groups had high attendance.
+
+**Question**
+
+- Could we see a gap like this from sampling variability if the two groups had the same attendance probability?
+
+**Answer**
+
+- Yes. To judge how unusual this gap is, we need a model for what we would expect under independence.
+:::
+
+
+## Specifying the null hypothesis
+
+**H₀** · Attendance probability is the same in both reminder groups.
+
+**H₁** · Attendance probability differs between groups.
+
+**Pooled attendance:** 100 of 120 students
+
+::: {.notes}
+- With two attendance outcomes, equal attendance probabilities mean reminder choice and attendance are independent under the null hypothesis.
+
+**Question**
+
+- Why use all 120 students to estimate the attendance probability under the null hypothesis?
+
+**Answer**
+
+- Under H₀ the groups share one attendance probability. Pooling gives us 100 attendees out of 120 students.
+
+**Teaching notes**
+
+- Set α = .05 before revealing the test results.
+:::
+
+
+## Predicting attendance in unequal groups
+
+**100 attendees** across both groups
+
+| Opted in    | Declined    |
+|------------:|------------:|
+| 80 students | 40 students |
+
+**A.** 50    **B.** About 67    **C.** 80    **D.** 85
+
+::: {.notes}
+- Give students 30 seconds to choose an answer and compare reasoning with a neighbor before voting.
+
+**Question**
+
+- Under independence, how many of the 100 attendees would you expect in the opt-in group?
+
+**Answer**
+
+- B. About 67. The opt-in group contains 80 of 120 students, so we expect it to account for two thirds of the attendees.
+
+**Question**
+
+- Why did an even split work for the passive-smoke cohort?
+
+**Answer**
+
+- The exposed and unexposed groups were the same size. Here, twice as many students opted in as declined.
+:::
+
+
+## Calculating an expected count
+
+$$80 \times \frac{100}{120} = 66.67\text{ expected attendees}$$
+
+**Opted in and attended:** 68 observed · 66.67 expected
+
+::: {.notes}
+- At minute 20, select B21 on **Worked example**.
+- Match the 80 in the row total to the opt-in group.
+- The fraction 100/120 is the estimated common attendance probability under independence.
+- Expected counts can be fractional. Think of averaging counts over repeated samples.
+- Keep the full precision in Excel when comparing the expected and observed counts.
+
+**Question**
+
+- How far is the observed count from what we expected?
+
+**Answer**
+
+- About 1.33 more opt-in students attended than expected under independence.
+:::
+
+
+## Using the margins to fill an expected table
+
+| Reminder choice | Attended | Never attended | Students |
+|:----------------|---------:|---------------:|---------:|
+| Opted in        |    66.67 |          13.33 |       80 |
+| Declined        |    33.33 |           6.67 |       40 |
+| Total           |      100 |             20 |      120 |
+
+**Expected count** = row total × column total / grand total
+
+::: {.notes}
+- Have partners pick a second cell and explain its calculation to each other. Show B21:C22 on **Worked example**.
+
+**Question**
+
+- How many students who declined would we expect to never attend?
+
+**Answer**
+
+- 40 × 20 / 120 = 6.67 students.
+
+**Question**
+
+- Which totals stayed the same when we went from the observed table to the expected table?
+
+**Answer**
+
+- The row totals are still 80 and 40, the column totals are still 100 and 20, and the grand total is still 120.
+:::
+
+
+## Checking the conditions for Pearson’s chi-square test
+
+**Independent observations** · One outcome per student
+
+**Expected counts** · All four ≥ 5 (smallest: 6.67)
+
+::: {.notes}
+- Start with how the data were collected. Counting each student once rules out repeated visits by the same student.
+
+**Question**
+
+- Even if each student appears once, what might make their attendance outcomes depend on one another?
+
+**Answer**
+
+- Students on the same team might all arrive together on one bus.
+
+**Teaching notes**
+
+- For this fictional example, assume students’ outcomes are independent.
+
+**Question**
+
+- Which counts do we check against our classroom cutoff of five?
+
+**Answer**
+
+- The expected counts. The smallest is 6.67, so all four pass.
+
+**Teaching notes**
+
+- For a 2×2 table with sparse expected counts, consider Fisher’s exact test.
+- Dependence between students would still need to be addressed in the design or analysis.
+:::
+
+
+## Combining the four cell differences
+
+**Opted in and attended**
+
+$$\frac{(68-66.67)^2}{66.67} \approx 0.027$$
+
+**All four cells**
+
+$$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
+
+::: {.notes}
+- Match O to the observed count and E to the expected count in the same cell.
+
+**Question**
+
+- Why do we square the difference?
+
+**Answer**
+
+- Some cells have more students than expected and others have fewer. Squaring keeps those differences from canceling out.
+
+**Question**
+
+- Why divide by the expected count?
+
+**Answer**
+
+- A difference of three contributes more when we expect five than when we expect fifty.
+
+**Teaching notes**
+
+- Show A28 on **Worked example**. Excel uses the unrounded expected counts to calculate Pearson’s statistic without a continuity correction.
+:::
+
+
+## Interpreting the 2×2 test in Excel
+
+`=CHISQ.TEST(B8:C9,B21:C22)`
+
+**χ² = 0.48  df = 1  p = .488**
+
+::: {.notes}
+- Select C28 on **Worked example**. Trace the observed range and then the expected range. Both contain just the four cell counts.
+- CHISQ.TEST returns the p-value.
+- The degrees of freedom are (2 − 1) × (2 − 1) = 1.
+
+**Question**
+
+- If attendance and reminder choice were independent, how often would we see a chi-square statistic at least this large?
+
+**Answer**
+
+- About 49% of the time under the null model and test assumptions.
+
+**Question**
+
+- What can we tell the director about the 85% versus 80% attendance figures?
+
+**Answer**
+
+- At α = .05, we have little evidence of an association. The data are compatible with equal attendance probabilities, and a difference is still possible.
+:::
+
+
+## Separating scheduled and rescheduled visits
+
+| Attendance by Friday | Original appointment     |
+|:---------------------|:-------------------------|
+| Attended             | Attended as scheduled    |
+| Attended             | Rescheduled and attended |
+| Never attended       | Never attended           |
+
+::: {.notes}
+- Start team work at minute 40. The clinic director now needs to decide how many staff to schedule for the appointments originally booked.
+
+**Question**
+
+- Which two outcomes did we combine when we counted everyone who came in by Friday?
+
+**Answer**
+
+- Students who attended as scheduled and students who rescheduled and attended both counted as attendees.
+
+**Question**
+
+- How could two clinics with the same weekly attendance have different staffing needs?
+
+**Answer**
+
+- One might see most students at their original times. The other might have empty slots early in the week and crowding on Friday.
+
+**Teaching notes**
+
+- A student who reschedules and never comes in belongs in the last category.
+- Row percentages answer the director’s question about keeping the original appointment.
+- The next test compares the distribution across all three outcomes.
+:::
+
+
+## Team exercise: Build the 2×3 table
+
+1. Count students in **B8:E10**.
+2. Calculate row percentages in **B15:D16**.
+3. Write one sentence comparing the groups.
+
+{{< countdown minutes=10 warn_when=60 start_immediately=false bottom="65px" >}}
+
+::: {.notes}
+- Have teams switch to the **Team exercise** worksheet.
+- Allow 10 minutes for this part.
+- Have one teammate operate Excel and another check the denominators.
+- Use **Clinic data** to count students by reminder choice and all three outcomes.
+- If a team needs help, enter `=COUNTIFS('Clinic data'!$B$2:$B$121,$A8,'Clinic data'!$C$2:$C$121,B$7)` in B8 and copy across the outcome columns and down both groups.
+- The first row percentage is `=B8/$E8`.
+- If Excel is unavailable, show the observed counts on the next slide so teams can work on paper.
+
+**Question**
+
+- What two checks tell you that you’ve accounted for every student?
+
+**Answer**
+
+- The row totals should match the original groups of 80 and 40.
+- The three percentages within each row should add to 100%.
+:::
+
+
+## Team exercise: Test the association
+
+| Reminder choice | As scheduled | Rescheduled and attended | Never attended |
+|:----------------|-------------:|-------------------------:|---------------:|
+| Opted in        |           56 |                       12 |             12 |
+| Declined        |           18 |                       14 |              8 |
+
+**B21:D22** · Expected counts   **A28:C28** · χ², df, p-value
+
+{{< countdown minutes=10 warn_when=60 start_immediately=false bottom="65px" >}}
+
+::: {.notes}
+- Minutes 52–65. Have each team predict one expected count before filling in the table.
+- Without Excel, divide the observed counts by 80 or 40 for the row percentages. Assign different expected cells to different teams and pool their results.
+
+**Question**
+
+- What is the null hypothesis for this table?
+
+**Answer**
+
+- The probabilities of attending as scheduled, rescheduling and attending, and never attending are the same in both reminder groups.
+
+**Teaching notes**
+
+- Under the alternative, at least one outcome probability differs between groups.
+
+**Question**
+
+- What is the smallest expected count?
+
+**Answer**
+
+- 6.67 students in the declined and never attended cell. All six expected counts meet the classroom cutoff.
+
+**Teaching notes**
+
+- Extend the worked example’s SUMPRODUCT formula to column D in both ranges to calculate χ².
+- Calculate df as (2 − 1) × (3 − 1).
+- Use `=CHISQ.TEST(B8:D9,B21:D22)` for the p-value.
+- Allow three minutes for a written interpretation.
+- Teams working on paper can interpret the test output when you reveal it.
+:::
+
+
+## Comparing the three appointment outcomes
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| fig-width: 10
+#| fig-height: 3.8
+#| out-width: "95%"
+#| fig-alt: "Within the opted-in and declined groups, respectively, 70% and 45% attended as scheduled, 15% and 35% rescheduled and attended, and 15% and 20% never attended."
+library(tidyverse)
+library(readxl)
+
+# Calculate percentages from the same person-level records students tally.
+# Ordering the outcomes by clinic workflow keeps the chart aligned with their table.
+clinic <- read_excel("Categorical Data Analysis Practice.xlsx", sheet = "Clinic data")
+outcomes <- c("Attended as scheduled", "Rescheduled and attended", "Never attended")
+shares <- clinic |>
+  count(group = `Reminder choice`, outcome = `Appointment outcome`) |>
+  mutate(share = n / sum(n), .by = group) |>
+  mutate(outcome = factor(outcome, levels = rev(outcomes)))
+
+# Direct labels keep both group percentages readable when projected or printed.
+# Offset the two symbols vertically to keep nearby values from sharing a label.
+offset <- position_dodge(width = 0.45, orientation = "y")
+ggplot(shares, aes(share, outcome, colour = group, shape = group, group = group)) +
+  geom_point(size = 4, position = offset) +
+  geom_text(aes(label = scales::percent(share, accuracy = 1)), position = offset,
+            hjust = -0.45, size = 5, show.legend = FALSE) +
+  scale_x_continuous("Percentage within reminder group", limits = c(0, 1),
+                     breaks = seq(0, 1, 0.25), labels = scales::label_percent()) +
+  scale_colour_manual(NULL, values = c("Opted in" = "#4D1979", "Declined" = "#365C60")) +
+  scale_shape_manual(NULL, values = c("Opted in" = 16, "Declined" = 17)) +
+  labs(y = NULL) +
+  theme_minimal(base_size = 16) +
+  theme(legend.position = "top", panel.grid.minor = element_blank())
+```
+
+::: {.notes}
+- Begin the debrief at minute 65. Give a team the first word.
+
+**Question**
+
+- Which outcome has the largest percentage-point difference between the groups?
+
+**Answer**
+
+- Attending as scheduled. The gap is 70% − 45% = 25 percentage points.
+
+**Teaching notes**
+
+- Rescheduling and attending was more common among students who declined reminders, 35% versus 15%.
+- Never attending differed by five percentage points, 20% versus 15%.
+
+**Question**
+
+- How can we recover the original attendance percentages from this figure?
+
+**Answer**
+
+- Add the two categories in which students attended. That gives 70% + 15% = 85% for opt-in and 45% + 35% = 80% for declined.
+:::
+
+
+## Interpreting the test across all three outcomes
+
+**χ² = 8.03  df = 2  p = .018**
+
+Significance level: α = .05
+
+::: {.notes}
+- Invite a team working on paper to interpret the output first.
+
+**Question**
+
+- Which hypothesis did we use to calculate this p-value?
+
+**Answer**
+
+- We assumed the distribution across the three outcomes was the same in both groups.
+
+**Question**
+
+- What does .018 tell us under that hypothesis?
+
+**Answer**
+
+- Under the null model and test assumptions, a chi-square statistic of 8.03 or larger would occur about 1.8% of the time.
+
+**Teaching notes**
+
+- At α = .05, we have evidence of an association between reminder choice and appointment outcome.
+- This p-value applies to the whole table. Use the row percentages to describe where the groups differed.
+:::
+
+
+## Recognizing self-selection in the reminder groups
+
+**Students chose whether to receive a reminder.**
+
+::: {.notes}
+**Question**
+
+- What might influence both signing up for reminders and keeping an appointment?
+
+**Answer**
+
+- A student who plans appointments carefully may be more likely both to request a reminder and to arrive as scheduled.
+
+**Teaching notes**
+
+- We can describe how the groups differed during clinic week.
+- To estimate what would happen if everyone received a reminder, we would need a design that addresses differences between the students who opted in and those who declined.
+:::
+
+
+## Choosing a comparison for your final presentation
+
+**Team project**
+
+Row variable · Outcome categories · Denominator · Percentages
+
+::: {.notes}
+- Give pairs two minutes to choose two categorical variables in their own project.
+
+**Question**
+
+- What does one person contribute to your table?
+
+**Answer**
+
+- For example, one clinic student contributes to one reminder group and one appointment outcome.
+
+**Question**
+
+- Which denominator answers your question, and which percentages would you show with the test?
+
+**Answer**
+
+- For the clinic question, divide by the number of students in each reminder group. Show the outcome percentages within each group.
+
+**Teaching notes**
+
+- Invite one team to name its variables and denominator in one sentence.
+- If a team lacks a suitable pair of variables or has very sparse cells, have them describe what their counts support.
+:::
+
+
+## Matching each p-value to its outcome
+
+| Outcome compared            | Percentages to show          | Overall test |
+|:----------------------------|:-----------------------------|-------------:|
+| Any attendance (2×2)        | 85% vs. 80% attended         |     p = .488 |
+| Appointment outcome (2×3)   | 70% vs. 45% came as booked   |     p = .018 |
+
+::: {.notes}
+- Reserve the final two minutes for the exit question.
+
+**Question**
+
+- How would you explain these two results to the clinic director in two sentences?
+
+**Answer**
+
+- The two groups had similar attendance by Friday. Students who opted in more often kept their original appointments, and students who declined more often rescheduled and still came.
+
+**Teaching notes**
+
+- The 70% and 45% describe one outcome. The second p-value belongs to the full three-category comparison.
+- Both analyses describe students who chose whether to receive reminders. A change in reminder policy could have a different effect.
+:::

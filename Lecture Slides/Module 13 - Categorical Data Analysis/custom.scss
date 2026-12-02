@@ -1,0 +1,84 @@
+/*-- scss:rules --*/
+
+.reveal .clinic-story {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 1.4em;
+  align-items: center;
+  margin-top: 1.5em;
+  text-align: left;
+  color: #30253d;
+
+  .clinic-cohort {
+    display: grid;
+    gap: .4em;
+    border-right: 2px solid #d8cedf;
+    padding-right: .85em;
+    font-size: .8em;
+    line-height: 1.22;
+  }
+  .clinic-count {
+    font-size: 2.5em;
+    line-height: 1;
+    color: #4d1979;
+  }
+  // Twelve columns by ten rows represent the cohort; the first dot identifies the example.
+  .clinic-dots {
+    width: 192px;
+    height: 160px;
+    margin-top: .35em;
+    background: radial-gradient(circle at 8px 8px, #4d1979 6px, transparent 6.5px) no-repeat,
+                radial-gradient(circle, #aba2b3 3.5px, transparent 4px) 0 0 / 16px 16px;
+  }
+  .clinic-caption { font-size: .85em; }
+  .clinic-sequence {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: .55em;
+    margin-top: .5em;
+  }
+  .clinic-phone {
+    display: grid;
+    gap: .55em;
+    border: 4px solid #453950;
+    border-radius: 24px;
+    padding: .55em .6em .95em;
+    text-align: center;
+    font-size: .75em;
+  }
+  .clinic-phone::before {
+    content: "";
+    width: 1.6em;
+    height: 4px;
+    border-radius: 2px;
+    background: #756c7c;
+    margin: 0 auto .35em;
+  }
+  .clinic-phone > span {
+    border: 2px solid #c4bacb;
+    border-radius: .4em;
+    padding: .32em .15em;
+  }
+  .clinic-phone .clinic-selected {
+    background: #4d1979;
+    border-color: #4d1979;
+    color: white;
+    font-weight: bold;
+  }
+  .clinic-arrow { color: #62556c; }
+  .clinic-calendar {
+    display: grid;
+    gap: .8em;
+    font-size: .75em;
+    line-height: 1.22;
+  }
+  .clinic-calendar div {
+    display: grid;
+    border: 2px solid #c4bacb;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .clinic-calendar strong { background: #eee8f2; }
+  .clinic-calendar span, .clinic-calendar strong { padding: .25em .5em; }
+}

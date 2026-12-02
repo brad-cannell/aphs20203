@@ -25,6 +25,7 @@ project:
     - "Module 10 - Inferential Statistics—Estimation/Random Error and Confidence Intervals/Random Error and Confidence Intervals.qmd"
     - "Module 11 - Hypothesis Testing - Effect Size and Power/Hypothesis Testing/Hypothesis Testing.qmd"
     - "Module 12 - Testing Mean Differences/Comparing Means.qmd"
+    - "Module 13 - Categorical Data Analysis/Categorical Data Analysis.qmd"
   # The leading slash anchors each path to the project root. Without it, Quarto
   # treats the entry as "**/assets/..." and also matches the logo symlinks in
   # the Module 06-07 deck folders. A full render then fails with "AlreadyExists"
