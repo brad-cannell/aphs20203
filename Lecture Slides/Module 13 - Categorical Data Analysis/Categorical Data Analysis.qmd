@@ -37,7 +37,7 @@ resources:
 
 **Question**
 
-- What type of variables are we working with here?
+- What type of variable are we working with here?
 
 **Answer**
 
@@ -49,7 +49,7 @@ resources:
 
 **Answer**
 
-- Contingency tables. And when we are analyzing two variables with 2 levles or categories each, it is commonly called a 2x2 table.
+- Contingency tables. When we analyze two variables with two levels or categories each, we commonly call it a 2×2 table.
 
 **Question**
 
@@ -69,11 +69,11 @@ resources:
 **Answer**
 
 - Yes.   
-- The distribution of an respiratory infection differs across levels of household smoke exposure.   
+- The distribution of respiratory infection differs across levels of household smoke exposure.   
 
 **Teaching notes**
 
-- Make sure students understand that we can only make an accurate judgement based on the counts because there sample is evenly divided between exposure groups.  
+- Make sure students understand that we can only make an accurate judgment based on the counts because the sample is evenly divided between exposure groups.  
 
 **Instructions**
 
@@ -104,15 +104,15 @@ resources:
 **Answer**
 
 - That’s a difference of 14 percentage points.    
-- Similiary, the risk in the exposed is ~3.33 times the risk in the unexposed.   
+- Similarly, the risk in the exposed group is ~3.33 times the risk in the unexposed group.   
 
 **Question**
 
-- Does knowing household smoke exposure helps us predict respiratory infections?   
+- Does knowing household smoke exposure help us predict respiratory infections?   
 
 **Answer**
 
-- Yes, the risk in the exposed is ~3.33 times the risk in the unexposed.   
+- Yes, the risk in the exposed group is ~3.33 times the risk in the unexposed group.   
 :::
 
 
@@ -131,13 +131,13 @@ resources:
 **Question**
 
 - So, there are 130 infections among these 1,000 children.   
-- We already said that there's an association, the distribution of an respiratory infection differs across levels of household smoke exposure.   
+- We already said that there's an association. The distribution of respiratory infection differs across levels of household smoke exposure.   
 - Therefore, how would you expect respiratory infection to be distributed across levels of household smoke exposure if there were no relationship between household smoke exposure and respiratory infection?   
 - Said another way, how would you expect the 130 infections to split between the two groups?
 
 **Answer**
 
-- Flip to the next slide.
+- Next slide.
 :::
 
 
@@ -165,12 +165,12 @@ resources:
 **Question**
 
 - Many of us came up with these numbers by dividing 130 by two. 
-- Could we still use the same procedure if there were a different number of children in each exposure group?    
+- Could we still use the same procedure if the two exposure groups had different numbers of children?    
 
 **Answer**
 
 - No.   
-- The idea is that the distribution is spread equally among the people in each group. Not that it is simply spread equally across the cells in the table.   
+- The idea is that people in both groups have the same risk of infection. The expected counts can differ across cells in the table.   
 
 **Question**
 
@@ -178,36 +178,345 @@ resources:
 
 **Answer**
 
-- <!-- Placeholder -->
-
-<!-- Create a new slide for this. -->
-- The overall infection risk was 130 out of 1,000, or 13%.
-- Under independence, we apply that same risk to both groups. Each group has 500 children, so we expect 500 × 0.13 = 65 infections in each.
-- Read across the rows. We observed 100 infections among exposed children and 30 among unexposed children.
-- Next we’ll try the same prediction with groups of different sizes.
-- Finish this opening prediction by minute 5.
+- Next slide.
 :::
 
 
-## Predicting infections under independence - unequal groups
+## Predicting infections under independence
 
-<!-- If the risk is the same within groups, we expect it to be the same as the marginal risk. -->
+**130 infections** among 1,000 children
+
+::: {.fragment}
+130 infections among 1,000 children = 130 / 1,000 = **0.13**
+:::
+
+<br>
+
+::: {.fragment}
+| Household smoke | Children at risk | Expected infections |
+|:----------------|-----------------:|--------------------:|
+| Exposed         |              500 |     500 * 0.13 = 65 |
+| Unexposed       |              500 |     500 * 0.13 = 65 |
+:::
+
+::: {.notes}
+**Question**
+
+- Well, we already know that we have 130 infections among 1,000 children overall.   
+- So, what was the overall risk of infection?   
+
+**Answer**
+
+- Advance slide.   
+- The overall infection risk was 130 out of 1,000, or 13%.
+
+**Question**
+
+- Under independence, when there is no association between exposure and outcome, would we expect the risk to be different in the exposed and unexposed?
+
+**Answer**
+
+- No. Under independence, the risk is the same in both groups.    
+
+**Question**
+
+- If there is no difference in risk between the exposure groups, would we expect the stratum-specific risks to be different from the overall risk?
+
+**Answer**
+
+- No.   
+
+**Teaching note**
+
+- Under independence, we apply that same risk to both groups. Each group has 500 children, so we expect 500 × 0.13 = 65 infections in each. That’s the same answer we got earlier.   
+- Next we’ll try the same prediction with groups of different sizes.   
+:::
+
+
+## A cohort with unequal group sizes
+
+<br>
+
+| Household smoke exposure | Respiratory infection | No respiratory infection | Total children |
+|:-------------------------|----------------------:|-------------------------:|---------------:|
+| Exposed                  |                    60 |                      240 |            300 |
+| Unexposed                |                    42 |                      658 |            700 |
+| Total children           |                   102 |                      898 |          1,000 |
+
+::: {.notes}
+- Here we have a different cohort.   
+- It's still 1,000 children, but this time the sample includes many more unexposed children than exposed children.   
+
+**Question**
+
+- Is household smoke exposure associated with respiratory infection among the children in our sample?   
+- How do you know?
+
+**Answer**
+
+- Yes.   
+- The distribution of respiratory infection differs across levels of household smoke exposure.   
+
+**Question**
+
+- Let’s calculate the risk of infection during follow-up again.   
+
+**Answer**
+
+- Exposed = 60 / 300 = 0.20.    
+- Unexposed = 42 / 700 = 0.06.  
+
+**Question**
+
+- How much higher was the risk in the exposed group, in percentage points?
+
+**Answer**
+
+- That’s a difference of 14 percentage points.    
+- Similarly, the risk in the exposed group is ~3.33 times the risk in the unexposed group.   
+- These are the same risks we saw in the first cohort.   
+:::
+
+
+## Predicting infections under independence - unequal group sizes
+
+**102 infections** among 1,000 children
+
+<br>
+
+| Household smoke exposure | Children at risk | Observed infections | Expected infections under independence |
+|:-------------------------|-----------------:|--------------------:|---------------------------------------:|
+| Exposed                  |              300 |                  60 |                                        |
+| Unexposed                |              700 |                  42 |                                        |
+
+::: {.notes}
+**Question**
+
+- So, there are 102 infections among these 1,000 children.   
+- We already said that there's an association. The distribution of respiratory infection differs across levels of household smoke exposure.   
+- Therefore, how would you expect respiratory infection to be distributed across levels of household smoke exposure if there were no relationship between household smoke exposure and respiratory infection?   
+- Said another way, how would you expect the 102 infections to split between the two groups?
+
+**Answer**
+
+- Next slide.
+:::
+
+
+## Predicting infections under independence - unequal group sizes
+
+**102 infections** among 1,000 children
+
+<br>
+
+| Household smoke exposure | Children at risk | Observed infections | Expected infections under independence |
+|:-------------------------|-----------------:|--------------------:|---------------------------------------:|
+| Exposed                  |              300 |                  60 |                                     51 |
+| Unexposed                |              700 |                  42 |                                     51 |
+
+::: {.notes}
+
+**Teaching notes**
+
+- You might be tempted to say 51, but what is flawed in this reasoning?    
+
+**Answer**
+
+- You'd be saying that 51 out of 300 (17%) of the exposed children developed an infection and 51 out of 700 (~7%) of unexposed children developed an infection.   
+
+**Question**
+
+- Do those values indicate an association?
+
+**Answer**
+
+- Yes.   
+- Knowing household smoke exposure helps us predict infections.   
+
+**Question**
+
+- So, how would you expect respiratory infection to be distributed across levels of household smoke exposure if there were no relationship between household smoke exposure and respiratory infection? 
+
+**Answer**
+
+- Next slide.
+:::
+
+
+## Predicting infections under independence - unequal group sizes
+
+**102 infections** among 1,000 children
+
+::: {.fragment}
+102 infections among 1,000 children = 102 / 1,000 = **0.102**
+:::
+
+<br>
+
+::: {.fragment}
+| Household smoke | Children at risk | Expected infections |
+|:----------------|-----------------:|--------------------:|
+| Exposed         |              300 |  300 * 0.102 = 30.6 |
+| Unexposed       |              700 |  700 * 0.102 = 71.4 |
+:::
+
+::: {.notes}
+**Question**
+
+- Well, we already know that we have 102 infections among 1,000 children overall.   
+- So, what was the overall risk of infection?   
+
+**Answer**
+
+- Advance slide.   
+- The overall infection risk was 102 out of 1,000, or 10.2%.
+
+**Question**
+
+- Under independence, when there is no association between exposure and outcome, would we expect the risk to be different in the exposed and unexposed?
+
+**Answer**
+
+- No. Under independence, the risk is the same in both groups.    
+
+**Question**
+
+- If there is no difference in risk between the exposure groups, would we expect the stratum-specific risks to be different from the overall risk?
+
+**Answer**
+
+- No.   
+
+**Teaching note**
+
+- Now we know how to estimate how many people we would expect to see in each cell of our 2×2 table if the exposure and outcome are independent.
+:::
+
+
+## Predicting infections under independence - unequal group sizes
+
+<br>
+
+| Household smoke exposure | Respiratory infection | No respiratory infection | Total children |
+|:-------------------------|----------------------:|-------------------------:|---------------:|
+| Exposed                  |    300 * 0.102 = 30.6 |                        ? |            300 |
+| Unexposed                |    700 * 0.102 = 71.4 |                        ? |            700 |
+| Total children           |                   102 |                      898 |          1,000 |
 
 
 
-<!-- - Therefore, what would the table to look like if there were no relationship between household smoke exposure and respiratory infection? -->
+::: {.notes}
+- Using the same logic, we can fill in the expected counts for our entire 2×2 table under independence, meaning there is no association.   
+- Please take a couple of minutes to see if you can fill in the rest of this table yourself.   
+:::
+
+
+## Predicting infections under independence - unequal group sizes
+
+**898 uninfected** among 1,000 children
+
+::: {.fragment}
+898 uninfected among 1,000 children = 898 / 1,000 = **0.898**
+:::
+
+<br>
+
+| Household smoke exposure | Respiratory infection | No respiratory infection | Total children |
+|:-------------------------|----------------------:|-------------------------:|---------------:|
+| Exposed                  |    300 * 0.102 = 30.6 |      300 * 0.898 = 269.4 |            300 |
+| Unexposed                |    700 * 0.102 = 71.4 |      700 * 0.898 = 628.6 |            700 |
+| Total children           |                   102 |                      898 |          1,000 |
+
+::: {.notes}
+- We've seen how to calculate expected values under independence, but why would we want to do this? What does it do for us?   
+- See next slide.   
+:::
+
+
+## Comparing observed and expected distributions
+
+**Observed**
+
+| Household smoke exposure | Respiratory infection | No respiratory infection | Total children |
+|:-------------------------|----------------------:|-------------------------:|---------------:|
+| Exposed                  |                    60 |                      240 |            300 |
+| Unexposed                |                    42 |                      658 |            700 |
+| Total children           |                   102 |                      898 |          1,000 |
+
+<br>
+
+**Expected**
+
+| Household smoke exposure | Respiratory infection | No respiratory infection | Total children |
+|:-------------------------|----------------------:|-------------------------:|---------------:|
+| Exposed                  |                  30.6 |                    269.4 |            300 |
+| Unexposed                |                  71.4 |                    628.6 |            700 |
+| Total children           |                   102 |                      898 |          1,000 |
+
+
+::: {.notes}
+- We can compare them.   
+
+**Question**
+
+- Why would we want to do that?   
+
+**Answer**
+
+- Comparing what we observed to what we would expect to observe under independence gives us information about whether or not the variables are associated. And that's where this example started. We wanted to know if household smoke exposure was associated with respiratory infection.
+
+**Question**
+
+- Is household smoke exposure associated with respiratory infection in this sample?   
+
+**Answer**
+
+- Yes.   
 
 **Question**
 
 - So, they are associated in this sample. But that isn't really the question we want to answer, is it?   
-- What is the question 
+- What is the question we really want to answer?   
+
+**Answer**
+
+- Is there an association between household smoke and respiratory infection in the population?
+
+**Question**
+
+- How do we answer that question?
+
+**Answer**
+
+- Next slide.
+:::
 
 
-<!-- Before moving on, let's talk about why we would want to perform a hypothesis test. We observe a difference in our sample, but we want to know if there is a difference in the population our sample was drawn from. -->
+## Four Steps of Hypothesis Testing
 
+1. **Assume a model.** The model describes how we assume the data were generated. The null hypothesis (H₀) is one part of it.
+2. **Select an alpha level.** Choose the cutoff for rejecting H₀ before seeing the data.
+3. **Calculate a test statistic.** Measure how far our data are from what H₀ predicts.
+4. **Calculate a p-value.** Compare the test statistic with the distribution the model predicts if H₀ is true.
 
+::: {.fragment}
+**Question we *can* answer:** If we sampled 1,000 children at random from a population of children in which household smoke exposure and respiratory infections are independent (not associated), how often would our test statistic be at least as large as the one we calculate from our data?
+:::
 
+::: {.notes}
+**Question**
 
+- Using our hypothesis-testing framework, what is a question we can answer?
+
+**Answer**
+
+- If we sampled 1,000 children at random from a population of children in which household smoke exposure and respiratory infections are independent (not associated), how often would our test statistic be at least as large as the one we calculate from our data?
+
+**Teaching notes**
+
+- In this lesson, we will use a new test statistic, called Pearson's chi-square, to answer questions like these.   
+- Pearson's chi-square is calculated by comparing the observed and expected values in our contingency table.   
+:::
 
 
 ## Example: Flu-shot clinic and text reminders {#defining-attendance-during-clinic-week}
@@ -225,7 +534,7 @@ resources:
       <div class="clinic-phone">
         <strong>Text reminder</strong>
         <span class="clinic-selected"><span role="img" aria-label="Selected">✓</span> Yes, text me</span>
-        <span>No thanks</span>
+        <span>No, thanks</span>
       </div>
       <span class="clinic-arrow" aria-hidden="true">→</span>
       <div class="clinic-calendar">
@@ -238,13 +547,14 @@ resources:
 ```
 
 ::: {.notes}
-- Each of the 120 students at this fictional clinic booked an appointment and could opt into a text reminder.
-- The director wants to know whether the students who opted in were more likely to come in that week.
-- Point to the highlighted dot. Imagine this student chose “Yes, text me” when booking.
-- Follow the same student across the slide. They missed their Monday appointment and came in on Friday.
+- Let's use a new example.   
+- Each of the 120 students at this fictional clinic booked an appointment and could opt in to receive a text reminder.
+- The director wants to know whether there was an association between opting in to text reminders and attending an appointment in the scheduled week.   
 
 **Question**
 
+- Point to the highlighted dot. Imagine this student chose “Yes, text me” when booking.
+- Follow the same student across the slide. They missed their Monday appointment and came in on Friday.
 - This student missed Monday’s appointment but got their flu shot on Friday. For the director’s question, do we count them as having attended? Why?
 
 **Answer**
@@ -258,7 +568,7 @@ resources:
 **Answer**
 
 - Among students who chose “Yes, text me,” the percentage who came in by Friday.
-- Among students who chose “No thanks,” the percentage who came in by Friday.
+- Among students who chose “No, thanks,” the percentage who came in by Friday.
 
 **Teaching notes**
 
@@ -336,7 +646,19 @@ resources:
 - Yes. To judge how unusual this gap is, we need a model for what we would expect under independence.
 :::
 
-<!-- Should we add the slide that goes through the hypothesis testing process? For example, the `## Four Steps of Hypothesis Testing` slide from `Lecture Slides/Module 12 - Testing Mean Differences/Comparing Means.qmd`. -->
+
+## Four Steps of Hypothesis Testing
+
+1. **Assume a model.** The model describes how we assume the data were generated. The null hypothesis (H₀) is one part of it.
+2. **Select an alpha level.** Choose the cutoff for rejecting H₀ before seeing the data.
+3. **Calculate a test statistic.** Measure how far our data are from what H₀ predicts.
+4. **Calculate a p-value.** Compare the test statistic with the distribution the model predicts if H₀ is true.
+
+::: {.notes}
+**Teaching notes**
+
+- To do this, we'll go through our hypothesis-testing process.   
+:::
 
 
 ## Specifying the null hypothesis
@@ -345,7 +667,7 @@ resources:
 
 **H₁**: Attendance probability differs between groups.
 
-**Pooled attendance:** 100 of 120 students <!-- What does this mean? -->
+**Pooled (overall) attendance:** 100 of 120 students 
 
 ::: {.notes}
 - With two attendance outcomes, equal attendance probabilities mean reminder choice and attendance are independent under the null hypothesis.
@@ -355,8 +677,9 @@ resources:
 - Why use all 120 students to estimate the attendance probability under the null hypothesis?
 
 **Answer**
-<!-- What does this mean? -->
-- Under H₀ the groups share one attendance probability. Pooling gives us 100 attendees out of 120 students.
+
+- Under H₀, the groups share one attendance probability. Pooling gives us 100 attendees out of 120 students.   
+- 0.83333
 
 **Teaching notes**
 
@@ -364,7 +687,7 @@ resources:
 :::
 
 
-## Predicting attendance in unequal groups
+## Predicting attendance in unequal groups {visibility="hidden"}
 
 **100 attendees** across both groups
 
@@ -383,7 +706,7 @@ resources:
 
 **Answer**
 
-- B. About 67. The opt-in group contains 80 of 120 students, so we expect it to account for two thirds of the attendees.
+- B. About 67. The opt-in group contains 80 of 120 students, so we expect it to account for two-thirds of the attendees.
 
 **Question**
 
@@ -454,7 +777,7 @@ $$80 \times \frac{100}{120} = 66.67\text{ expected attendees}$$
 
 
 <!-- We still haven't introduced the chi-square test or the chi-square distribution. -->
-<!-- Should we do that here, or should we complete the calculation once and then circle back and show what how and why we did what we did? -->
+<!-- Should we do that here, or should we complete the calculation once and then circle back and show how and why we did what we did? -->
 
 
 ## Checking the conditions for Pearson’s chi-square test
@@ -495,9 +818,21 @@ $$80 \times \frac{100}{120} = 66.67\text{ expected attendees}$$
 :::
 
 
-## Combining the four cell differences
+## Four Steps of Hypothesis Testing
 
-<!-- What is this showing? -->
+1. **Assume a model.** The model describes how we assume the data were generated. The null hypothesis (H₀) is one part of it.
+2. **Select an alpha level.** Choose the cutoff for rejecting H₀ before seeing the data.
+3. **Calculate a test statistic.** Measure how far our data are from what H₀ predicts.
+4. **Calculate a p-value.** Compare the test statistic with the distribution the model predicts if H₀ is true.
+
+::: {.notes}
+**Teaching notes**
+
+- Next, we calculate the test statistic.   
+:::
+
+
+## Calculating chi-square
 
 **Opted in and attended**
 
@@ -516,7 +851,7 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 
 **Answer**
 
-- Some cells have more students than expected and others have fewer. Squaring keeps those differences from canceling out.
+- Some cells have more students than expected, and others have fewer. Squaring keeps those differences from canceling out.
 
 **Question**
 
@@ -601,7 +936,7 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 
 
 ## Team exercise: Build the 2×3 table
-<!-- We may have to give them the counts in the 2x3 table. The COUNTIFS formula may be too advanced for some students, and isn't really the point of the exercise. -->
+<!-- We may have to give them the counts in the 2x3 table. The COUNTIFS formula may be too advanced for some students and isn't really the point of the exercise. -->
 1. Count students in **B8:E10**.
 2. Calculate row percentages in **B15:D16**.
 3. Write one sentence comparing the groups.
@@ -609,6 +944,8 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 {{< countdown minutes=10 warn_when=60 start_immediately=false bottom="65px" >}}
 
 ::: {.notes}
+**Instructions**
+- Students complete the rest on their own.  
 - Have teams switch to the **Team exercise** worksheet.
 - Allow 10 minutes for this part.
 - Have one teammate operate Excel and another check the denominators.
@@ -678,7 +1015,7 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 
 ## Comparing the three appointment outcomes
 
-<!-- Why is the data plotted like this? Wouldn't a bar or column chart make more sense? -->
+<!-- Why are the data plotted like this? Wouldn't a bar or column chart make more sense? -->
 
 ```{r}
 #| echo: false
@@ -738,7 +1075,7 @@ ggplot(shares, aes(share, outcome, colour = group, shape = group, group = group)
 
 **Answer**
 
-- Add the two categories in which students attended. That gives 70% + 15% = 85% for opt-in and 45% + 35% = 80% for declined.
+- Add the two categories in which students attended. That gives 70% + 15% = 85% for students who opted in and 45% + 35% = 80% for those who declined.
 :::
 
 
