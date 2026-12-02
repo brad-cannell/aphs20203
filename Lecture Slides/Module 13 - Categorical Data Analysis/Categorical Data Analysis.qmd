@@ -146,19 +146,20 @@ resources:
 
 **Question**
 
-- Which row and which column of our table would this student belong in?
+- This student missed Monday’s appointment but got their flu shot on Friday. For the director’s question, do we count them as having attended? Why?
 
 **Answer**
 
-- Opted in × Attended. A visit at any point during clinic week counts.
+- Yes. The director wants to know who came in by Friday, so the Friday visit counts.
 
 **Question**
 
-- Suppose this student had tapped “No thanks” and still came on Friday. What changes in our table?
+- Looking at all 120 students, which two percentages would you compare to answer the director’s question?
 
 **Answer**
 
-- The student moves to the Declined row and stays in the Attended column.
+- Among students who chose “Yes, text me,” the percentage who came in by Friday.
+- Among students who chose “No thanks,” the percentage who came in by Friday.
 
 **Teaching notes**
 
@@ -170,24 +171,22 @@ resources:
 
 ## Choosing the denominator for attendance
 
+<br>
+
 | Reminder choice | Attended | Never attended | Students |
 |:----------------|---------:|---------------:|---------:|
 | Opted in        |       68 |             12 |       80 |
 | Declined        |       32 |              8 |       40 |
 | Total           |      100 |             20 |      120 |
 
-**A.** 68 / 120    **B.** 68 / 100    **C.** 68 / 80
-
 ::: {.notes}
-- After asking the question, take a vote by a show of one, two, or three fingers.
-
 **Question**
 
 - What percentage of students who opted in attended? Which calculation gives us that percentage?
 
 **Answer**
 
-- C. Of the 80 students who opted in, 68 attended. That’s 85%.
+- Of the 80 students who opted in, 68 attended. That’s 85%.
 
 **Question**
 
@@ -209,12 +208,12 @@ resources:
 
 ## Comparing attendance within reminder groups
 
+<br>
+
 | Reminder choice | Attended | Attendance percentage |
 |:----------------|---------:|----------------------:|
 | Opted in        | 68 of 80 |                   85% |
 | Declined        | 32 of 40 |                   80% |
-
-**Observed difference: 5 percentage points**
 
 ::: {.notes}
 **Question**
@@ -238,14 +237,16 @@ resources:
 - Yes. To judge how unusual this gap is, we need a model for what we would expect under independence.
 :::
 
+<!-- Should we add the slide that goes through the hypothesis testing process? For example, the `## Four Steps of Hypothesis Testing` slide from `Lecture Slides/Module 12 - Testing Mean Differences/Comparing Means.qmd`. -->
+
 
 ## Specifying the null hypothesis
 
-**H₀** · Attendance probability is the same in both reminder groups.
+**H₀**: Attendance probability is the same in both reminder groups.
 
-**H₁** · Attendance probability differs between groups.
+**H₁**: Attendance probability differs between groups.
 
-**Pooled attendance:** 100 of 120 students
+**Pooled attendance:** 100 of 120 students <!-- What does this mean? -->
 
 ::: {.notes}
 - With two attendance outcomes, equal attendance probabilities mean reminder choice and attendance are independent under the null hypothesis.
@@ -255,7 +256,7 @@ resources:
 - Why use all 120 students to estimate the attendance probability under the null hypothesis?
 
 **Answer**
-
+<!-- What does this mean? -->
 - Under H₀ the groups share one attendance probability. Pooling gives us 100 attendees out of 120 students.
 
 **Teaching notes**
@@ -302,6 +303,7 @@ $$80 \times \frac{100}{120} = 66.67\text{ expected attendees}$$
 **Opted in and attended:** 68 observed · 66.67 expected
 
 ::: {.notes}
+<!-- Why are all of the answers in the Excel sheet filled in already? Should they fill them in as we go? -->
 - At minute 20, select B21 on **Worked example**.
 - Match the 80 in the row total to the opt-in group.
 - The fraction 100/120 is the estimated common attendance probability under independence.
@@ -320,6 +322,8 @@ $$80 \times \frac{100}{120} = 66.67\text{ expected attendees}$$
 
 ## Using the margins to fill an expected table
 
+<br>
+
 | Reminder choice | Attended | Never attended | Students |
 |:----------------|---------:|---------------:|---------:|
 | Opted in        |    66.67 |          13.33 |       80 |
@@ -329,6 +333,7 @@ $$80 \times \frac{100}{120} = 66.67\text{ expected attendees}$$
 **Expected count** = row total × column total / grand total
 
 ::: {.notes}
+<!-- Do this in class. They won't do it with partners. -->
 - Have partners pick a second cell and explain its calculation to each other. Show B21:C22 on **Worked example**.
 
 **Question**
@@ -349,7 +354,13 @@ $$80 \times \frac{100}{120} = 66.67\text{ expected attendees}$$
 :::
 
 
+<!-- We still haven't introduced the chi-square test or the chi-square distribution. -->
+<!-- Should we do that here, or should we complete the calculation once and then circle back and show what how and why we did what we did? -->
+
+
 ## Checking the conditions for Pearson’s chi-square test
+
+<!-- We might want to give more details here. -->
 
 **Independent observations** · One outcome per student
 
@@ -386,6 +397,8 @@ $$80 \times \frac{100}{120} = 66.67\text{ expected attendees}$$
 
 
 ## Combining the four cell differences
+
+<!-- What is this showing? -->
 
 **Opted in and attended**
 
@@ -451,6 +464,8 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 
 ## Separating scheduled and rescheduled visits
 
+<br>
+
 | Attendance by Friday | Original appointment     |
 |:---------------------|:-------------------------|
 | Attended             | Attended as scheduled    |
@@ -458,7 +473,8 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 | Never attended       | Never attended           |
 
 ::: {.notes}
-- Start team work at minute 40. The clinic director now needs to decide how many staff to schedule for the appointments originally booked.
+<!-- We need more details here. -->
+- The clinic director now needs to decide how many staff to schedule for the appointments originally booked.
 
 **Question**
 
@@ -480,12 +496,13 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 
 - A student who reschedules and never comes in belongs in the last category.
 - Row percentages answer the director’s question about keeping the original appointment.
-- The next test compares the distribution across all three outcomes.
+- The next test compares the distribution across all three outcomes.   
+- Start team work at minute 40. 
 :::
 
 
 ## Team exercise: Build the 2×3 table
-
+<!-- We may have to give them the counts in the 2x3 table. The COUNTIFS formula may be too advanced for some students, and isn't really the point of the exercise. -->
 1. Count students in **B8:E10**.
 2. Calculate row percentages in **B15:D16**.
 3. Write one sentence comparing the groups.
@@ -514,6 +531,8 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 
 ## Team exercise: Test the association
 
+<!-- What is this slide doing? -->
+
 | Reminder choice | As scheduled | Rescheduled and attended | Never attended |
 |:----------------|-------------:|-------------------------:|---------------:|
 | Opted in        |           56 |                       12 |             12 |
@@ -524,7 +543,7 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 {{< countdown minutes=10 warn_when=60 start_immediately=false bottom="65px" >}}
 
 ::: {.notes}
-- Minutes 52–65. Have each team predict one expected count before filling in the table.
+- Have each team predict one expected count before filling in the table.
 - Without Excel, divide the observed counts by 80 or 40 for the row percentages. Assign different expected cells to different teams and pool their results.
 
 **Question**
@@ -553,11 +572,14 @@ $$\chi^2 = \sum_{\text{cells}} \frac{(O-E)^2}{E} = 0.48$$
 - Calculate df as (2 − 1) × (3 − 1).
 - Use `=CHISQ.TEST(B8:D9,B21:D22)` for the p-value.
 - Allow three minutes for a written interpretation.
-- Teams working on paper can interpret the test output when you reveal it.
+- Teams working on paper can interpret the test output when you reveal it.   
+- Minutes 52–65. 
 :::
 
 
 ## Comparing the three appointment outcomes
+
+<!-- Why is the data plotted like this? Wouldn't a bar or column chart make more sense? -->
 
 ```{r}
 #| echo: false
@@ -623,6 +645,8 @@ ggplot(shares, aes(share, outcome, colour = group, shape = group, group = group)
 
 ## Interpreting the test across all three outcomes
 
+<!-- We need to add something else to this slide. It's so plain. -->
+
 **χ² = 8.03  df = 2  p = .018**
 
 Significance level: α = .05
@@ -655,6 +679,8 @@ Significance level: α = .05
 
 ## Recognizing self-selection in the reminder groups
 
+<!-- We need to add something else to this slide. It's so plain. -->
+
 **Students chose whether to receive a reminder.**
 
 ::: {.notes}
@@ -674,6 +700,8 @@ Significance level: α = .05
 
 
 ## Choosing a comparison for your final presentation
+
+<!-- We need to add something else to this slide. It's so plain. -->
 
 **Team project**
 
